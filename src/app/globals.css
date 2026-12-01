@@ -1,196 +1,220 @@
+/* Hallmark · shape: Long Document, adapted (rows and a table for the work, prose for About) · genre: editorial · theme: Studio (deal 1/3, seed personal-senior-backend-engineer-6de3·0ec6ef90·2026-12-01·r0) · redesign: full · draw: 2c0e72
+ * hero: Poster · nav: masthead · footer: colophon (swapped from index columns: one page, no sitemap) · imagery: none (a photo slot appears once public/photo exists) · signature: the headline drawn on its own construction guides
+ * axes: light/roman-serif/warm · posture: restrained · modes: light+dark · job: hire · contrast: pass · fold: pass · v2.0.0 */
+/* Hallmark · pre-emit critique: P4 H4 E4 S4 R5 V4 · weakest: S, "systems that scale" could be anyone's line; the guides measure it and the first case leads with the real 10% to 90%, so the page argues with facts */
+/* Hallmark · dismissed 41 · .yearLine is a 1px vertical rule in the timeline and never holds text */
+/* Hallmark · dismissed F23 · the title and description come from Next's metadata in layout.tsx; the local render skips it */
+/* Hallmark · dismissed 58 · Key projects holds the owner's three case texts as written; a redesign keeps the words */
+@import url("./tokens.css");
+@import url("./base.css");
+
 /*
- * Theme tokens. Light is the default; dark applies when the visitor's device
- * prefers it, unless they picked light with the header toggle. A manual pick is
- * stored as data-theme on <html> (see the script in layout.tsx).
+ * Light is the default; dark applies when the device prefers it, unless the
+ * visitor picked one with the header switch (stored as data-theme on <html>,
+ * see the script in layout.tsx). Both palettes live in tokens.css.
  */
-:root {
-  --bg: #f2f3f1;
-  --surface: #ffffff;
-  --surface-muted: #e7ebe7;
-  --line: #dce0dc;
-  --line-strong: #c9cfca;
-  --divider: #e3e7e3;
-  --text: #121816;
-  --text-soft: #4b5652;
-  --text-muted: #6b7570;
-  --faint: #9aa49f;
-  --bar-dim: #b9c2bd;
-  /* Dark-on-light in light mode, yellow-on-dark in dark mode. */
-  --strong: #0b1f1c;
-  --on-strong: #ffffff;
-  --highlight: #fbf3dc;
-  --link-hover: #0b6b5a;
-  --focus: #0b6b5a;
-  --yellow: #f2c14e;
-  /* The Claude Code chip badge: pine on light pages, yellow on dark ones. */
-  --brand-badge-bg: #0b1f1c;
-  --brand-badge-text: #f2c14e;
-
-  --contact-bg: #0b1f1c;
-  --contact-text: #e9efef;
-  --contact-soft: #b9c7c3;
-  --contact-muted: #9ab0ab;
-  --contact-line: #223b37;
-  --contact-button-bg: #f2c14e;
-  --contact-button-text: #0b1f1c;
-
-  --font-sans: var(--font-geist), system-ui, sans-serif;
-  --font-logo: var(--font-newsreader), Georgia, serif;
-
-  --page-max: 1120px;
-  --page-gutter: 32px;
-  --radius-card: 14px;
-  --radius-control: 10px;
-
-  color-scheme: light;
-}
-
-/* Dark values, written once and applied by either rule below. */
-@media (prefers-color-scheme: dark) {
-  :root:not([data-theme="light"]) {
-    --bg: #0b1f1c;
-    --surface: #132b27;
-    --surface-muted: #0f2723;
-    --line: #223b37;
-    --line-strong: #2e4a45;
-    --divider: #1c3632;
-    --text: #e9efef;
-    --text-soft: #b9c7c3;
-    --text-muted: #9ab0ab;
-    --faint: #5e7a74;
-    --bar-dim: #3a5550;
-    --strong: #f2c14e;
-    --on-strong: #0b1f1c;
-    --highlight: #3a331a;
-    --link-hover: #f2c14e;
-    --focus: #f2c14e;
-    --contact-bg: #f2c14e;
-    --contact-text: #0b1f1c;
-    --contact-soft: #4a4423;
-    --contact-muted: #5a5226;
-    --contact-line: #d3a43d;
-    --contact-button-bg: #0b1f1c;
-    --contact-button-text: #f2c14e;
-    --brand-badge-bg: #f2c14e;
-    --brand-badge-text: #0b1f1c;
-    color-scheme: dark;
-  }
-}
-
-:root[data-theme="dark"] {
-  --bg: #0b1f1c;
-  --surface: #132b27;
-  --surface-muted: #0f2723;
-  --line: #223b37;
-  --line-strong: #2e4a45;
-  --divider: #1c3632;
-  --text: #e9efef;
-  --text-soft: #b9c7c3;
-  --text-muted: #9ab0ab;
-  --faint: #5e7a74;
-  --bar-dim: #3a5550;
-  --strong: #f2c14e;
-  --on-strong: #0b1f1c;
-  --highlight: #3a331a;
-  --link-hover: #f2c14e;
-  --focus: #f2c14e;
-  --contact-bg: #f2c14e;
-  --contact-text: #0b1f1c;
-  --contact-soft: #4a4423;
-  --contact-muted: #5a5226;
-  --contact-line: #d3a43d;
-  --contact-button-bg: #0b1f1c;
-  --contact-button-text: #f2c14e;
-  --brand-badge-bg: #f2c14e;
-  --brand-badge-text: #0b1f1c;
-  color-scheme: dark;
-}
-
-*,
-*::before,
-*::after {
-  box-sizing: border-box;
-}
 
 html {
   scroll-behavior: smooth;
 }
 
 body {
-  margin: 0;
-  background: var(--bg);
-  color: var(--text);
-  font-family: var(--font-sans);
-  font-size: 16px;
-  line-height: 1.6;
-  -webkit-font-smoothing: antialiased;
-}
-
-a {
-  color: var(--text);
-}
-
-a:hover {
-  color: var(--link-hover);
-}
-
-:focus-visible {
-  outline: 2px solid var(--focus);
-  outline-offset: 3px;
+  color: var(--color-ink-2);
 }
 
 h1,
 h2,
 h3 {
-  margin: 0;
-  letter-spacing: -0.01em;
+  color: var(--color-ink);
 }
 
-.container {
-  max-width: var(--page-max);
-  margin: 0 auto;
-  padding: 0 var(--page-gutter);
+a:hover {
+  text-decoration-color: var(--color-accent);
 }
 
-/* Section headings share one look across the page. */
-.section-title {
-  margin: 0 0 18px;
-  font-size: 22px;
-  font-weight: 600;
+/* The proof ground: dot grid and grain behind the masthead and hero, fading out before the first section. */
+.proof {
+  position: relative;
+  isolation: isolate;
 }
 
-.visually-hidden {
+.proof::before {
+  content: "";
   position: absolute;
-  width: 1px;
-  height: 1px;
-  overflow: hidden;
-  clip: rect(0 0 0 0);
+  inset: 0;
+  z-index: -1;
+  background-image: var(--grain), radial-gradient(circle at 1px 1px, var(--color-dot) 1px, transparent 1.4px);
+  background-size: 160px 160px, 24px 24px;
+  mask-image: linear-gradient(to bottom, black 70%, transparent);
+  pointer-events: none;
+}
+
+/* Crop marks: eight hairline ticks set off the corners of a printed piece. */
+.crop {
+  position: relative;
+  --mark-length: 8px;
+  --mark-offset: 6px;
+}
+
+.crop::before {
+  --m: linear-gradient(var(--color-mark), var(--color-mark));
+  content: "";
+  position: absolute;
+  inset: calc(-1 * var(--mark-offset));
+  pointer-events: none;
+  background:
+    var(--m) 0 var(--mark-offset) / var(--mark-length) 1px no-repeat,
+    var(--m) var(--mark-offset) 0 / 1px var(--mark-length) no-repeat,
+    var(--m) 100% var(--mark-offset) / var(--mark-length) 1px no-repeat,
+    var(--m) calc(100% - var(--mark-offset)) 0 / 1px var(--mark-length) no-repeat,
+    var(--m) 0 calc(100% - var(--mark-offset)) / var(--mark-length) 1px no-repeat,
+    var(--m) var(--mark-offset) 100% / 1px var(--mark-length) no-repeat,
+    var(--m) 100% calc(100% - var(--mark-offset)) / var(--mark-length) 1px no-repeat,
+    var(--m) calc(100% - var(--mark-offset)) 100% / 1px var(--mark-length) no-repeat;
+}
+
+/* Printed controls: a hairline border with a second rule inset inside it; the marks open a little on hover. */
+.btn {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-xs);
+  min-block-size: 48px;
+  padding-inline: var(--space-lg);
+  border: var(--rule-hair) solid var(--color-ink);
+  border-radius: 2px;
+  background: transparent;
+  color: var(--color-ink);
+  font-size: var(--text-md);
+  font-weight: 500;
+  line-height: 1.2;
+  text-decoration: none;
   white-space: nowrap;
+  cursor: pointer;
+  transition: background-color var(--dur-micro) var(--ease-out), transform var(--dur-micro) var(--ease-out);
+}
+
+.btn::after {
+  content: "";
+  position: absolute;
+  inset: 2px;
+  border: var(--rule-hair) solid var(--color-mark);
+  border-radius: 1px;
+  opacity: 0.35;
+  pointer-events: none;
+}
+
+.btn::before {
+  --m: linear-gradient(var(--color-mark), var(--color-mark));
+  content: "";
+  position: absolute;
+  inset: -6px;
+  pointer-events: none;
+  background:
+    var(--m) 0 6px / 4px 1px no-repeat,
+    var(--m) 6px 0 / 1px 4px no-repeat,
+    var(--m) 100% 6px / 4px 1px no-repeat,
+    var(--m) calc(100% - 6px) 0 / 1px 4px no-repeat,
+    var(--m) 0 calc(100% - 6px) / 4px 1px no-repeat,
+    var(--m) 6px 100% / 1px 4px no-repeat,
+    var(--m) 100% calc(100% - 6px) / 4px 1px no-repeat,
+    var(--m) calc(100% - 6px) 100% / 1px 4px no-repeat;
+  transition: transform var(--dur-short) var(--ease-out);
+}
+
+.btn:hover {
+  color: var(--color-ink);
+  background: var(--color-paper-2);
+}
+
+.btn:hover::before {
+  transform: scale(1.06, 1.18);
+}
+
+.btn:active {
+  transform: translateY(1px);
+}
+
+.btn:disabled,
+.btn[aria-disabled="true"] {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+.btn-primary {
+  border-color: var(--color-accent);
+  background: var(--color-accent);
+  color: var(--color-accent-ink);
+}
+
+.btn-primary:hover {
+  background: color-mix(in oklab, var(--color-accent) 88%, var(--color-ink));
+  color: var(--color-accent-ink);
+}
+
+.btn-primary::after {
+  border-color: var(--color-accent-ink);
+}
+
+.btn svg {
+  flex-shrink: 0;
+}
+
+/* Sections part by space; the rhythm varies with each section's mass. */
+.section {
+  padding-block-start: var(--section-gap-s);
+}
+
+.section-head {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  column-gap: var(--gap-columns);
+  row-gap: var(--space-md);
+  align-items: end;
+  margin-block-end: var(--space-2xl);
+}
+
+.section-head h2 {
+  grid-column: 1 / span 6;
+}
+
+.section-head .lead {
+  grid-column: 8 / span 5;
+  color: var(--color-muted);
+}
+
+/* A set opens on an ink rule; its rows part on hairlines. */
+.set {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  border-block-start: var(--rule-hair) solid var(--color-ink);
+}
+
+.set > * {
+  border-block-end: var(--rule-hair) solid var(--color-rule);
 }
 
 .skip-link {
   position: absolute;
-  left: 16px;
-  top: -100px;
-  z-index: 10;
-  padding: 10px 16px;
-  border-radius: var(--radius-control);
-  background: var(--strong);
-  color: var(--on-strong);
-  font-weight: 600;
+  inset-inline-start: var(--space-md);
+  inset-block-start: -100px;
+  z-index: var(--z-modal);
+  padding: var(--space-sm) var(--space-md);
+  background: var(--color-ink);
+  color: var(--color-paper);
+  font-weight: 500;
 }
 
 .skip-link:focus {
-  top: 16px;
+  inset-block-start: var(--space-md);
 }
 
-@media (max-width: 640px) {
-  :root {
-    --page-gutter: 16px;
-  }
-
-  .section-title {
-    font-size: 20px;
+@media (max-width: 60rem) {
+  .section-head h2,
+  .section-head .lead {
+    grid-column: 1 / -1;
   }
 }
 
@@ -199,9 +223,18 @@ h3 {
     scroll-behavior: auto;
   }
 
-  *,
-  *::before,
-  *::after {
-    transition: none !important;
+  .btn,
+  .btn::before {
+    transition: none;
   }
+}
+
+/* The masthead carries the ground unfaded; it is 72px tall, three grid cells, so the hero's dots continue without a seam. */
+.proof-flat::before {
+  mask-image: none;
+}
+
+/* The footer's ground fades in from above. */
+.proof-up::before {
+  mask-image: linear-gradient(to top, black 55%, transparent);
 }

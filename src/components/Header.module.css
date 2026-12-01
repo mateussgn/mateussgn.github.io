@@ -1,73 +1,93 @@
+/* Masthead. The bar is 72px (three dot-grid cells) so the hero's grid runs on without a seam. */
 .header {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 16px;
-  padding-top: 20px;
-  padding-bottom: 20px;
-  /* Rule under the header, inside the page gutters. */
-  background: linear-gradient(var(--line), var(--line)) no-repeat bottom / calc(100% - 2 * var(--page-gutter)) 1px;
+  border-bottom: var(--rule-hair) solid var(--color-ink);
 }
 
-.logo {
-  font-family: var(--font-logo);
-  font-style: italic;
-  font-size: 28px;
+.bar {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+  grid-template-areas: "nav wordmark actions";
+  align-items: center;
+  column-gap: var(--space-lg);
+  block-size: 72px;
+}
+
+.wordmark {
+  grid-area: wordmark;
+  font-family: var(--font-display);
+  font-size: var(--text-xl);
+  letter-spacing: var(--tracking-display);
   line-height: 1;
-  letter-spacing: -0.03em;
+  white-space: nowrap;
   text-decoration: none;
 }
 
 .nav {
+  grid-area: nav;
   display: flex;
-  gap: 4px 32px;
-  font-size: 15px;
+  gap: var(--space-lg);
+  font-size: var(--text-sm);
   font-weight: 500;
 }
 
-.nav a {
-  text-decoration: none;
-}
-
-.actions {
-  display: flex;
-  align-items: center;
-  gap: 16px;
-}
-
+.nav a,
 .github {
   display: inline-flex;
   align-items: center;
-  gap: 8px;
-  font-size: 15px;
-  font-weight: 500;
+  min-block-size: 44px;
+  color: var(--color-ink-2);
   text-decoration: none;
+  white-space: nowrap;
+  transition: color var(--dur-micro) var(--ease-out);
 }
 
-@media (max-width: 760px) {
-  .wideOnly {
-    display: none;
+.nav a:hover,
+.github:hover {
+  color: var(--color-ink);
+  text-decoration: underline;
+  text-decoration-color: var(--color-accent);
+}
+
+.nav a:active,
+.github:active {
+  color: var(--color-muted);
+}
+
+.actions {
+  grid-area: actions;
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+  gap: var(--space-lg);
+}
+
+.github {
+  font-size: var(--text-sm);
+  font-weight: 500;
+}
+
+/* Phones: name and switch on the first row, the links on a second; 120px keeps the grid's 24px step. */
+@media (max-width: 48rem) {
+  .bar {
+    grid-template-columns: minmax(0, 1fr) auto;
+    grid-template-areas:
+      "wordmark actions"
+      "nav nav";
+    block-size: 120px;
+    align-content: center;
+    row-gap: var(--space-2xs);
+  }
+
+  .wordmark {
+    justify-self: start;
   }
 
   .nav {
-    gap: 18px;
-    font-size: 14px;
+    gap: var(--space-md);
+    font-size: var(--text-md);
   }
 
-  .nav a {
-    display: inline-flex;
-    align-items: center;
-    min-height: 44px;
-  }
-}
-
-@media (max-width: 640px) {
-  .header {
-    padding-top: 12px;
-    padding-bottom: 12px;
-  }
-
-  .logo {
-    font-size: 26px;
+  .github {
+    display: none;
   }
 }

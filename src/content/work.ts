@@ -1,6 +1,6 @@
 import type { WorkCase } from "./types";
 
-/** Newest first. Client work is under NDA: describe the problem and my part, never internals. */
+/** Newest first; the first case opens with its figures. Client work is under NDA: describe the problem and my part, never internals. */
 export const work: WorkCase[] = [
   {
     company: "Savant Labs",
@@ -9,7 +9,7 @@ export const work: WorkCase[] = [
     description:
       "Paid down the test-code debt that kept end-to-end runs failing, so a red build points to a real problem again. Used Claude Code to prototype and work through the harder parts.",
     stack: ["Java", "Spring", "React", "GraphQL", "Claude Code"],
-    illustration: "pass-rate",
+    figures: { before: "10%", after: "90%", measure: "E2E runs passing" },
   },
   {
     company: "Sensedia",
@@ -19,7 +19,6 @@ export const work: WorkCase[] = [
     description:
       "Designed the microservices behind new financial-management features in a product launched with payment and government-service partners. Architecture documented in C4.",
     stack: ["Java", "Spring Boot", "RabbitMQ", "AWS SQS", "TestContainers"],
-    illustration: "services",
   },
   {
     company: "Liferay",
@@ -29,6 +28,5 @@ export const work: WorkCase[] = [
     description:
       "Built backend features and API endpoints for the flagship low-code framework, folded legacy features into it, and took on the React and TypeScript screens.",
     stack: ["Java", "REST APIs", "MySQL", "React", "TypeScript"],
-    illustration: "low-code",
   },
 ];

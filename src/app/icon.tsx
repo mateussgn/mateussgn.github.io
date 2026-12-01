@@ -1,13 +1,14 @@
 import { ImageResponse } from "next/og";
 import { loadGoogleFont } from "@/lib/fonts";
+import { palette } from "@/lib/palette";
 
 export const dynamic = "force-static";
 export const size = { width: 64, height: 64 };
 export const contentType = "image/png";
 
-/** Favicon: an italic "m" on the site's yellow. */
+/** Favicon: a serif "M" in paper on the ink. */
 export default async function Icon() {
-  const italic = await loadGoogleFont("Newsreader", { weight: 500, italic: true, text: "m" });
+  const serif = await loadGoogleFont("Hedvig Letters Serif", { weight: 400, text: "M" });
 
   return new ImageResponse(
     (
@@ -18,22 +19,21 @@ export default async function Icon() {
           display: "flex",
           alignItems: "center",
           justifyContent: "center",
-          borderRadius: 14,
-          background: "#f2c14e",
-          color: "#0b1f1c",
-          fontFamily: "Newsreader",
-          fontStyle: "italic",
+          borderRadius: 6,
+          background: palette.ink,
+          color: palette.paper,
+          fontFamily: "Hedvig Letters Serif",
           fontSize: 50,
           lineHeight: 1,
-          paddingBottom: 8,
+          paddingBottom: 4,
         }}
       >
-        m
+        M
       </div>
     ),
     {
       ...size,
-      fonts: italic ? [{ name: "Newsreader", data: italic, style: "italic", weight: 500 }] : undefined,
+      fonts: serif ? [{ name: "Hedvig Letters Serif", data: serif, style: "normal", weight: 400 }] : undefined,
     },
   );
 }

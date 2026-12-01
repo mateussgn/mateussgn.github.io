@@ -41,10 +41,10 @@ export default function HomePage() {
       />
       <Header name={profile.name} githubUrl={profile.links.github} />
       <main id="main">
-        <Hero profile={profile} photoSrc={photoSrc} cvHref={cvHref} />
-        <TechStack items={stack} />
+        <Hero profile={profile} cvHref={cvHref} />
+        <TechStack items={stack} background={profile.background} />
         <KeyProjects cases={work} />
-        <ClosingSections about={about} jobs={experience} profile={profile} cvHref={cvHref} />
+        <ClosingSections about={about} jobs={experience} profile={profile} cvHref={cvHref} photoSrc={photoSrc} />
       </main>
       <Footer profile={profile} />
     </>

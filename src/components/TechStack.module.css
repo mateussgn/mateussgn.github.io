@@ -1,88 +1,39 @@
-.section {
-  padding-bottom: 72px;
+.grid {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  column-gap: var(--gap-columns);
+  row-gap: var(--space-2xl);
+}
+
+.head {
+  grid-column: 1 / span 5;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-lg);
 }
 
 .list {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 10px;
-  margin: 0;
-  padding: 0;
-  list-style: none;
-  font-size: 14px;
-  font-weight: 500;
+  grid-column: 7 / span 6;
+  align-self: end;
+  columns: 2;
+  column-gap: var(--gap-columns);
+  font-size: var(--text-lead);
+  color: var(--color-ink);
 }
 
-.list:focus-visible {
-  outline-offset: 6px;
+/* Each row keeps its own hairline inside the columns. */
+.list > li {
+  break-inside: avoid;
+  padding-block: var(--space-sm);
 }
 
-.chip {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  padding: 6px 12px 6px 6px;
-  border-radius: var(--radius-control);
-  border: 1px solid var(--line);
-  background: var(--surface);
-  white-space: nowrap;
-}
-
-.badge {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  width: 24px;
-  height: 24px;
-  border-radius: 6px;
-  font-size: 11px;
-  font-weight: 700;
-}
-
-.shortName {
-  display: none;
-}
-
-/* Phones: two rows that scroll sideways, running past the right edge to hint at more. */
-@media (max-width: 640px) {
-  .section {
-    padding-bottom: 48px;
+@media (max-width: 60rem) {
+  .head,
+  .list {
+    grid-column: 1 / -1;
   }
 
   .list {
-    display: grid;
-    grid-auto-flow: column;
-    grid-template-rows: repeat(2, auto);
-    justify-content: start;
-    gap: 8px;
-    margin-right: calc(-1 * var(--page-gutter));
-    padding: 0 var(--page-gutter) 4px 0;
-    overflow-x: auto;
-    scrollbar-width: none;
-    font-size: 13px;
-  }
-
-  .list::-webkit-scrollbar {
-    display: none;
-  }
-
-  .chip {
-    gap: 7px;
-    padding: 5px 10px 5px 5px;
-    border-radius: 9px;
-  }
-
-  .badge {
-    width: 22px;
-    height: 22px;
-    font-size: 10px;
-  }
-
-  .longName {
-    display: none;
-  }
-
-  .shortName {
-    display: inline;
+    font-size: var(--text-md);
   }
 }

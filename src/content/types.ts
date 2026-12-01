@@ -11,10 +11,13 @@ export interface Profile {
   fullName: string;
   jobTitle: string;
   headline: string;
+  /** One sentence under the headline, twelve words at most. */
   intro: string;
+  /** Opens the section after the hero. */
+  background: string;
   email: string;
   location: string;
-  /** Short tags shown under the photo in the hero. */
+  /** Short facts listed beside the About text. */
   tags: string[];
   links: {
     linkedin: string;
@@ -40,14 +43,11 @@ export interface Job {
   stints: Stint[];
 }
 
-/** A chip in the tech stack row. The badge is a two-letter monogram, not a brand logo. */
+/** One technology in the stack list. */
 export interface Tech {
   name: string;
-  /** Shorter name for phones, when the full one is long. */
+  /** Shorter name, kept for tight spots. */
   shortName?: string;
-  badge: string;
-  badgeBackground: string;
-  badgeColor: string;
 }
 
 export interface Principle {
@@ -65,8 +65,13 @@ export interface Freelance {
   offers: string[];
 }
 
-/** Which drawing heads a project card. Client work is under NDA, so these stand in for screenshots. */
-export type Illustration = "pass-rate" | "services" | "low-code";
+/** A before-and-after figure a case is about, e.g. 10% to 90%. Only real, measured numbers. */
+export interface CaseFigures {
+  before: string;
+  after: string;
+  /** What was measured, e.g. "E2E runs passing". */
+  measure: string;
+}
 
 export interface WorkCase {
   company: string;
@@ -75,5 +80,6 @@ export interface WorkCase {
   title: string;
   description: string;
   stack: string[];
-  illustration: Illustration;
+  /** Shown large when this case is opened at the top of the list. */
+  figures?: CaseFigures;
 }
