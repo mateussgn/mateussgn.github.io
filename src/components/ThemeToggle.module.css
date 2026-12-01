@@ -1,22 +1,33 @@
+/* A printed control, square: hairline border, the icon for the theme you'd switch to. */
 .toggle {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  width: 40px;
-  height: 40px;
+  inline-size: 44px;
+  block-size: 44px;
   padding: 0;
-  border: 1px solid var(--line-strong);
-  border-radius: var(--radius-control);
-  background: var(--surface);
-  color: var(--text);
+  border: var(--rule-hair) solid var(--color-ink);
+  border-radius: 2px;
+  background: transparent;
+  color: var(--color-ink);
   cursor: pointer;
+  transition: background-color var(--dur-micro) var(--ease-out);
 }
 
 .toggle:hover {
-  color: var(--link-hover);
+  background: var(--color-paper-2);
 }
 
-/* Light theme shows the moon (switch to dark); dark shows the sun. */
+.toggle:active {
+  background: var(--color-paper-3);
+}
+
+.toggle:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+/* Light shows the moon (switch to dark); dark shows the sun. */
 .sun {
   display: none;
 }
@@ -39,9 +50,8 @@
   display: block;
 }
 
-@media (max-width: 640px) {
+@media (prefers-reduced-motion: reduce) {
   .toggle {
-    width: 44px;
-    height: 44px;
+    transition: none;
   }
 }

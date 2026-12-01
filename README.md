@@ -35,22 +35,26 @@ npm start        # serves out/ to check the production build
 
 Text and data live in `src/content/`, separate from the layout:
 
-- `profile.ts`: name, headline, intro, hero tags and links
-- `stack.ts`: the tech stack chips, in display order
-- `work.ts`: the Key projects cards (each names the drawing it shows)
-- `experience.ts`: jobs for the Experience list (newest first, dates as `YYYY-MM`)
+- `profile.ts`: name, headline, the one-line intro under it, the background line that opens the stack section, short facts and links
+- `stack.ts`: the stack list, in display order
+- `work.ts`: the Key projects rows; the first is opened as a case, with its before-and-after `figures` set large
+- `experience.ts`: jobs for the Experience table and its to-scale timeline (newest first, dates as `YYYY-MM`)
 - `about.ts`: the About text, education and certification
 
 `principles.ts` and the `freelance` export in `about.ts` aren't shown right now; they're kept so those sections can come back.
 
 ## Light and dark
 
-The site follows the visitor's device setting, and the sun/moon button in the header overrides it (the choice is stored in the browser). Both palettes are CSS variables at the top of `src/app/globals.css`; components only use the variables.
+The site follows the visitor's device setting, and the sun/moon button in the header overrides it (the choice is stored in the browser). Both palettes are OKLCH variables in `src/app/tokens.css`; components only use the variables. The share card, icons and browser theme colour can't read CSS, so `src/lib/palette.ts` mirrors the main colours as hex: change both together.
+
+## Design
+
+The look comes from the [Hallmark](https://github.com/nutlope/hallmark) design skill, theme Studio: cool proof paper with a dot grid, Hedvig Letters Serif headings over Geist, one orange used for the main button and for construction lines. The hero headline sits on guide lines placed by the browser at the font's real ascender, cap height, x-height, baseline and descender. `src/app/tokens.css` and `src/app/base.css` come from Hallmark's scaffold; the comment block at the top of `globals.css` records the design decisions.
 
 ## CV and photo
 
 - CV: put the PDF at `public/cv/Mateus-Santana-CV.pdf`. The "Download CV" links appear only once that file exists.
-- Photo: put a square JPEG (600 × 600 px or more) at `public/photo/mateus-santana.jpg`. Until then, the hero shows the msgn logo in its place.
+- Photo: put a square JPEG (600 × 600 px or more) at `public/photo/mateus-santana.jpg`. It appears in the About section, crop-marked; until then nothing stands in for it.
 
 ## Project layout
 

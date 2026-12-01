@@ -1,58 +1,57 @@
 import type { Profile } from "@/content/types";
-import { Avatar } from "./Avatar";
 import { DownloadIcon, MailIcon } from "./icons";
 import styles from "./Hero.module.css";
 
 interface HeroProps {
   profile: Profile;
-  photoSrc?: string;
   cvHref?: string;
 }
 
-export function Hero({ profile, photoSrc, cvHref }: HeroProps) {
+/*
+ * The headline sits on its own construction lines. Each marker is an empty
+ * inline-block on the first line, aligned by the browser to the font's real
+ * ascent, cap height, x-height, baseline and descent, so the guides are true
+ * to whatever face renders.
+ */
+const GUIDES = [
+  { kind: "ascender", label: "Ascender" },
+  { kind: "cap", label: "Cap height" },
+  { kind: "xheight", label: "x-height" },
+  { kind: "baseline", label: "Baseline" },
+  { kind: "descender", label: "Descender" },
+] as const;
+
+export function Hero({ profile, cvHref }: HeroProps) {
   return (
-    <section className={`container ${styles.hero}`} aria-labelledby="hero-title">
-      <div className={styles.main}>
+    <section className={`proof ${styles.hero}`} aria-labelledby="hero-title">
+      <div className={`container ${styles.inner}`}>
         <h1 id="hero-title" className={styles.title}>
-          I&apos;m {profile.name}.<br />
-          <span className={styles.headline}>{profile.headline}</span>
+          <span className={styles.guides} aria-hidden="true">
+            {GUIDES.map((guide, index) => (
+              <span key={guide.kind} className={`${styles.marker} ${styles[guide.kind]}`}>
+                <span className={styles.guide} data-label={guide.label} style={{ "--i": index } as React.CSSProperties} />
+              </span>
+            ))}
+          </span>
+          {profile.headline}
         </h1>
-        <p className={styles.intro}>{profile.intro}</p>
-        <ul className={styles.contacts} aria-label="Contact">
-          <li className={styles.emailItem}>
-            <a href={`mailto:${profile.email}`} className={styles.primary}>
-              <MailIcon />
-              {profile.email}
+        <p className={`lead ${styles.lead}`}>{profile.intro}</p>
+        <div className={styles.actions}>
+          <a href={`mailto:${profile.email}`} className="btn btn-primary">
+            <MailIcon />
+            {profile.email}
+          </a>
+          {cvHref ? (
+            <a href={cvHref} className="btn" download>
+              <DownloadIcon />
+              Download CV
             </a>
-          </li>
-          <li>
-            <a href={profile.links.linkedin} className={styles.secondary} rel="me noopener" target="_blank">
+          ) : (
+            <a href={profile.links.linkedin} className="btn" rel="me noopener" target="_blank">
               LinkedIn
             </a>
-          </li>
-          <li>
-            <a href={profile.links.github} className={styles.secondary} rel="me noopener" target="_blank">
-              GitHub
-            </a>
-          </li>
-          {cvHref && (
-            <li>
-              <a href={cvHref} className={styles.secondary} download>
-                <DownloadIcon />
-                <span className={styles.cvLong}>Download CV</span>
-                <span className={styles.cvShort}>CV (PDF)</span>
-              </a>
-            </li>
           )}
-        </ul>
-      </div>
-      <div className={styles.aside}>
-        <Avatar name={profile.name} photoSrc={photoSrc} className={styles.avatar} />
-        <ul className={styles.tags}>
-          {profile.tags.map((tag) => (
-            <li key={tag}>{tag}</li>
-          ))}
-        </ul>
+        </div>
       </div>
     </section>
   );

@@ -1,6 +1,7 @@
 import type { Metadata, Viewport } from "next";
-import { Geist, Newsreader } from "next/font/google";
+import { Geist, Hedvig_Letters_Serif } from "next/font/google";
 import { profile } from "@/content/profile";
+import { palette } from "@/lib/palette";
 import { isProduction, siteUrl } from "@/lib/site";
 import "./globals.css";
 
@@ -10,12 +11,11 @@ const geist = Geist({
   display: "swap",
 });
 
-// Only the italic cut is used, for the "msgn" logo.
-const newsreader = Newsreader({
+// Heads, figures and the wordmark. The face has one weight.
+const hedvig = Hedvig_Letters_Serif({
   subsets: ["latin"],
-  style: ["italic"],
-  weight: ["400"],
-  variable: "--font-newsreader",
+  weight: "400",
+  variable: "--font-hedvig",
   display: "swap",
 });
 
@@ -48,8 +48,8 @@ export const metadata: Metadata = {
 
 export const viewport: Viewport = {
   themeColor: [
-    { media: "(prefers-color-scheme: light)", color: "#f2f3f1" },
-    { media: "(prefers-color-scheme: dark)", color: "#0b1f1c" },
+    { media: "(prefers-color-scheme: light)", color: palette.paper },
+    { media: "(prefers-color-scheme: dark)", color: palette.paperDark },
   ],
   colorScheme: "light dark",
 };
@@ -64,7 +64,7 @@ const themeScript = `try{var t=localStorage.getItem("theme");if(t==="light"||t==
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
     // The theme script may set data-theme before React hydrates.
-    <html lang="en" className={`${geist.variable} ${newsreader.variable}`} suppressHydrationWarning>
+    <html lang="en" className={`${geist.variable} ${hedvig.variable}`} suppressHydrationWarning>
       <head>
         <script dangerouslySetInnerHTML={{ __html: themeScript }} />
       </head>

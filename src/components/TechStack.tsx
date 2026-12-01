@@ -3,36 +3,25 @@ import styles from "./TechStack.module.css";
 
 interface TechStackProps {
   items: Tech[];
+  /** One line on where the experience comes from, set as the section's lead. */
+  background: string;
 }
 
-export function TechStack({ items }: TechStackProps) {
+/** The stack as a plain spec list in columns, beside the one line that opens the page's argument. */
+export function TechStack({ items, background }: TechStackProps) {
   return (
-    <section className={`container ${styles.section}`} aria-labelledby="stack-title">
-      <h2 id="stack-title" className="section-title">
-        Tech stack
-      </h2>
-      {/* tabIndex lets keyboard users scroll the strip on phones, where it scrolls sideways. */}
-      <ul className={styles.list} tabIndex={0} aria-label="Technologies">
-        {items.map((tech) => (
-          <li key={tech.name} className={styles.chip}>
-            <span
-              className={styles.badge}
-              style={{ background: tech.badgeBackground, color: tech.badgeColor }}
-              aria-hidden="true"
-            >
-              {tech.badge}
-            </span>
-            {tech.shortName ? (
-              <>
-                <span className={styles.longName}>{tech.name}</span>
-                <span className={styles.shortName}>{tech.shortName}</span>
-              </>
-            ) : (
-              tech.name
-            )}
-          </li>
-        ))}
-      </ul>
+    <section className={`section ${styles.section}`} aria-labelledby="stack-title">
+      <div className={`container ${styles.grid}`}>
+        <div className={styles.head}>
+          <h2 id="stack-title">What I work with</h2>
+          <p className="lead">{background}</p>
+        </div>
+        <ul className={`set ${styles.list}`} aria-label="Technologies">
+          {items.map((tech) => (
+            <li key={tech.name}>{tech.name}</li>
+          ))}
+        </ul>
+      </div>
     </section>
   );
 }
