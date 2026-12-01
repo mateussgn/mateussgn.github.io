@@ -2,7 +2,7 @@
   display: grid;
   grid-template-columns: repeat(12, minmax(0, 1fr));
   column-gap: var(--gap-columns);
-  row-gap: var(--space-2xl);
+  row-gap: var(--space-xl);
 }
 
 .head {
@@ -17,14 +17,14 @@
   align-self: end;
   columns: 2;
   column-gap: var(--gap-columns);
-  font-size: var(--text-lead);
+  font-size: var(--text-md);
   color: var(--color-ink);
 }
 
 /* Each row keeps its own hairline inside the columns. */
 .list > li {
   break-inside: avoid;
-  padding-block: var(--space-sm);
+  padding-block: var(--space-xs);
 }
 
 @media (max-width: 60rem) {
@@ -33,7 +33,4 @@
     grid-column: 1 / -1;
   }
 
-  .list {
-    font-size: var(--text-md);
-  }
 }

@@ -1,7 +1,9 @@
 /* Hallmark · shape: Long Document, adapted (rows and a table for the work, prose for About) · genre: editorial · theme: Studio (deal 1/3, seed personal-senior-backend-engineer-6de3·0ec6ef90·2026-12-01·r0) · redesign: full · draw: 2c0e72
- * hero: Poster · nav: masthead · footer: colophon (swapped from index columns: one page, no sitemap) · imagery: none (a photo slot appears once public/photo exists) · signature: the headline drawn on its own construction guides
+ * hero: Banner (was Poster; the owner asked for a smaller page) · nav: masthead · footer: colophon (swapped from index columns: one page, no sitemap) · imagery: none (a photo slot appears once public/photo exists) · signature: the headline drawn on its own construction guides
  * axes: light/roman-serif/warm · posture: restrained · modes: light+dark · job: hire · contrast: pass · fold: pass · v2.0.0 */
 /* Hallmark · pre-emit critique: P4 H4 E4 S4 R5 V4 · weakest: S, "systems that scale" could be anyone's line; the guides measure it and the first case leads with the real 10% to 90%, so the page argues with facts */
+/* Hallmark · waive 59 · gaps of 80 to 112px between sections · the owner asked for a smaller, more compact page */
+/* Hallmark · waive 78 · section heads at 40px max · the owner asked for a smaller page, so heads step down with it */
 /* Hallmark · dismissed 41 · .yearLine is a 1px vertical rule in the timeline and never holds text */
 /* Hallmark · dismissed F23 · the title and description come from Next's metadata in layout.tsx; the local render skips it */
 /* Hallmark · dismissed 58 · Key projects holds the owner's three case texts as written; a redesign keeps the words */
@@ -172,7 +174,7 @@ a:hover {
   column-gap: var(--gap-columns);
   row-gap: var(--space-md);
   align-items: end;
-  margin-block-end: var(--space-2xl);
+  margin-block-end: var(--space-xl);
 }
 
 .section-head h2 {

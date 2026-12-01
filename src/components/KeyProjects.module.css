@@ -3,11 +3,11 @@
 }
 
 .list > li {
-  padding-block: var(--space-xl);
+  padding-block: var(--space-lg);
 }
 
 .list > .opened {
-  padding-block: var(--space-2xl);
+  padding-block: var(--space-xl);
 }
 
 .case,
@@ -33,8 +33,8 @@
 }
 
 .leadTitle {
-  font-size: var(--text-2xl);
-  line-height: 1.1;
+  font-size: var(--text-xl);
+  line-height: 1.15;
 }
 
 .description {
@@ -79,7 +79,7 @@
 .pair dd {
   margin: 0;
   font-family: var(--font-display);
-  font-size: clamp(4rem, 7vw, 7.5rem);
+  font-size: clamp(3rem, 5vw, 4.75rem);
   line-height: 0.9;
   letter-spacing: var(--tracking-display);
   color: var(--color-muted);
@@ -90,7 +90,7 @@
 }
 
 .figures figcaption {
-  margin-block-start: var(--space-lg);
+  margin-block-start: var(--space-md);
   padding-block-start: var(--space-sm);
   border-block-start: var(--rule-hair) solid var(--color-accent);
   font-size: var(--text-sm);
@@ -105,6 +105,7 @@
 
 .title {
   grid-column: 3 / span 5;
+  font-size: var(--text-lg);
 }
 
 .rowText {

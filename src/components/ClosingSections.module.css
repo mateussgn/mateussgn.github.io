@@ -11,7 +11,7 @@
 
 .table th,
 .table td {
-  padding-block: var(--space-md);
+  padding-block: var(--space-sm);
   padding-inline-end: var(--space-lg);
   border-block-end: var(--rule-hair) solid var(--color-rule);
   text-align: start;
@@ -29,7 +29,7 @@
 
 .table tbody th {
   font-family: var(--font-display);
-  font-size: var(--text-title);
+  font-size: var(--text-lg);
   font-weight: var(--display-weight);
   letter-spacing: var(--tracking-display);
   color: var(--color-ink);
@@ -121,9 +121,9 @@
   grid-column: 4 / span 5;
   display: flex;
   flex-direction: column;
-  gap: var(--space-lg);
-  font-size: var(--text-lead);
-  line-height: 1.6;
+  gap: var(--space-md);
+  font-size: var(--text-md);
+  line-height: 1.65;
 }
 
 .prose p {
@@ -134,7 +134,7 @@
   grid-column: 10 / span 3;
   display: flex;
   flex-direction: column;
-  gap: var(--space-xl);
+  gap: var(--space-lg);
   font-size: var(--text-sm);
 }
 
@@ -144,7 +144,7 @@
 
 .facts dl > div,
 .tags > li {
-  padding-block: var(--space-sm);
+  padding-block: var(--space-xs);
 }
 
 .facts dt {
@@ -173,7 +173,7 @@
 /* Contact: the one ink band; its type swaps to paper in the same rule. */
 .contact {
   margin-block-start: var(--section-gap);
-  padding-block: var(--section-gap-s);
+  padding-block: var(--space-2xl);
   background: var(--color-ink);
   color: var(--color-paper);
 }
@@ -191,7 +191,7 @@
   display: grid;
   grid-template-columns: repeat(12, minmax(0, 1fr));
   column-gap: var(--gap-columns);
-  row-gap: var(--space-2xl);
+  row-gap: var(--space-xl);
   align-items: end;
 }
 
@@ -210,11 +210,11 @@
   grid-column: 8 / span 5;
   display: flex;
   flex-direction: column;
-  gap: var(--space-xl);
+  gap: var(--space-lg);
 }
 
 .email {
-  font-size: clamp(var(--text-lg), 2vw, var(--text-2xl));
+  font-size: clamp(var(--text-lg), 1.6vw, var(--text-xl));
   white-space: nowrap;
   line-height: 1.15;
   font-weight: 500;
@@ -248,7 +248,7 @@
   display: flex;
   justify-content: space-between;
   align-items: center;
-  min-block-size: 52px;
+  min-block-size: 44px;
   color: var(--color-paper);
   font-weight: 500;
   text-decoration: none;
