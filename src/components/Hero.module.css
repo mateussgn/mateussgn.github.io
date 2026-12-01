@@ -1,10 +1,7 @@
 /* Poster hero on the proof ground: the dot grid and grain carry on from the masthead and fade out at the foot. */
 .hero {
   position: relative;
-  display: flex;
-  align-items: flex-end;
-  min-block-size: calc(92dvh - 72px);
-  padding-block: var(--space-3xl) var(--space-3xl);
+  padding-block: var(--space-3xl) var(--space-2xl);
 }
 
 .inner {
@@ -14,7 +11,7 @@
 .title {
   position: relative;
   max-width: none;
-  font-size: clamp(3rem, 8vw, 8rem);
+  font-size: clamp(2.5rem, 5.5vw, 5.25rem);
   line-height: 1.02;
   padding-block-end: var(--space-xs);
 }
@@ -100,7 +97,7 @@
 }
 
 .lead {
-  margin-block-start: var(--space-xl);
+  margin-block-start: var(--space-lg);
   color: var(--color-ink-2);
 }
 
@@ -108,13 +105,12 @@
   display: flex;
   flex-wrap: wrap;
   gap: var(--space-md) var(--space-lg);
-  margin-block-start: var(--space-xl);
+  margin-block-start: var(--space-lg);
 }
 
 @media (max-width: 60rem) {
   .hero {
-    min-block-size: auto;
-    padding-block: var(--space-2xl);
+    padding-block: var(--space-xl);
   }
 
   .guide::after {
