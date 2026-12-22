@@ -21,7 +21,7 @@ const hedvig = Hedvig_Letters_Serif({
 
 const title = `${profile.name}, ${profile.jobTitle}`;
 const description =
-  "Senior software engineer building backend systems in Java and Spring Boot, and the React screens on top. Open to remote roles.";
+  "Senior software engineer building SaaS products with Java and Spring Boot on the back end and React and TypeScript on the front.";
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),

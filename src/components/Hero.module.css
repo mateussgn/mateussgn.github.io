@@ -108,6 +108,13 @@
   margin-block-start: var(--space-lg);
 }
 
+/* Below this width the readouts would run into the headline. */
+@media (max-width: 79.99rem) {
+  .guide::after {
+    display: none;
+  }
+}
+
 @media (max-width: 60rem) {
   .hero {
     padding-block: var(--space-xl);

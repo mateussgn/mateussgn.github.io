@@ -25,7 +25,7 @@ export function ClosingSections({ about, jobs, profile, cvHref, photoSrc }: Clos
 /**
  * A table with a timeline column drawn to scale, January of the first year to
  * the month the site was built, so jobs that ran at the same time (Sensedia
- * and DefensePoint, Sensedia and Savant Labs) read as parallel, not as a typo.
+ * and Savant Labs) read as parallel, not as a typo.
  */
 function Experience({ jobs }: { jobs: Job[] }) {
   const firstYear = Math.min(...jobs.flatMap((job) => job.stints.map((stint) => Math.floor(parseYearMonth(stint.from) / 12))));
@@ -135,7 +135,7 @@ function Contact({ profile, cvHref }: { profile: Profile; cvHref?: string }) {
       <div className={`container ${styles.contactGrid}`}>
         <div className={styles.contactHead}>
           <h2 id="contact-title">Let&apos;s build something reliable.</h2>
-          <p className="lead">Open to remote roles, full-time or contract, and to freelance projects in Java and Spring.</p>
+          <p className="lead">Questions about my work, or about Java and Spring? Email is the best way to reach me.</p>
         </div>
         <div className={styles.reach}>
           <a href={`mailto:${profile.email}`} className={styles.email}>

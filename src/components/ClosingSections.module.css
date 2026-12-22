@@ -48,6 +48,11 @@
   padding-inline-end: 0;
 }
 
+.table .trackHead,
+.table .track {
+  padding-inline-end: 0;
+}
+
 .ticks {
   position: relative;
   display: block;
