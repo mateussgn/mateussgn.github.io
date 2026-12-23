@@ -38,7 +38,7 @@ export interface Job {
   company: string;
   /** Role in a word or two, e.g. "Backend" or "Intern, then engineer". */
   role: string;
-  /** Role and place, e.g. "Backend, Lisbon (remote)". */
+  /** Role and place, e.g. "Backend, Campinas (remote)". */
   summary: string;
   stints: Stint[];
 }
