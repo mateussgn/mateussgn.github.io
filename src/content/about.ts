@@ -2,8 +2,9 @@ import type { About, Freelance } from "./types";
 
 export const about: About = {
   paragraphs: [
-    "I joined Liferay as an intern in 2020, became a software engineer there and stayed almost four years. Since then I have worked on payments, authentication and analytics products for teams in Brazil and the United States.",
-    "I like backend work most, and I like passing on what I learn. I mentored about 30 interns at Liferay and two engineers at Sensedia, and presented Liferay Objects’ validation feature at the Dev24 developer event.",
+    "I like backend work most: the part where a system has to keep working when traffic, data and teams grow. I have done it on a low-code platform, a payments product and an analytics platform, for teams in Brazil and the United States.",
+    "I also build the React screens, so I can take a feature from the API to the page.",
+    "What I learn, I pass on. I have mentored interns and engineers over the years.",
   ],
   details: [
     { label: "Education", value: "B.Sc. in Computer Engineering, UNIFG (2025)" },
