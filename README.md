@@ -49,7 +49,7 @@ The site follows the visitor's device setting, and the sun/moon button in the he
 
 ## Design
 
-The look comes from the [Hallmark](https://github.com/nutlope/hallmark) design skill, theme Studio: cool proof paper with a dot grid, Hedvig Letters Serif headings over Geist, one orange used for the main button and for construction lines. The hero headline sits on guide lines placed by the browser at the font's real ascender, cap height, x-height, baseline and descender. `src/app/tokens.css` and `src/app/base.css` come from Hallmark's scaffold; the comment block at the top of `globals.css` records the design decisions.
+The look comes from the [Hallmark](https://github.com/nutlope/hallmark) design skill, theme Studio: cool proof paper with a dot grid, Hedvig Letters Serif headings over Geist, one orange used for the main button and small accents. `src/app/tokens.css` and `src/app/base.css` come from Hallmark's scaffold; the comment block at the top of `globals.css` records the design decisions.
 
 ## CV and photo
 
